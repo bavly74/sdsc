@@ -160,6 +160,23 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
                 
             });
 
+            Route::prefix('courses')->group(function () {
+                Route::group(['has' => ['root', 'courses_view']], function () {
+                    Route::get('/','CourseController@index')->name('courses.index') ;
+                });
+                Route::group(['has' => ['root', 'courses_add']], function () {
+                    Route::get('/create','CourseController@create')->name('courses.create') ;
+                    Route::post('/store','CourseController@store')->name('courses.store') ;
+                });
+                Route::group(['has'=>['root','courses_delete']],function(){
+                    Route::delete('/delete/{course}','CourseController@delete')->name('courses.delete');
+                });
+
+                Route::group(['has'=>['root','courses_view_requests']],function(){
+                    Route::get('/{course}/requests','CourseController@showRequests')->name('courses.showRequests');
+                });
+            });
+            
 
         });
 

@@ -66,7 +66,7 @@
                             <td class="text-center">{{ $row->id }}</td>
                             <td class="text-center">
                                 <p class="max-w-xs overflow-hidden overflow-ellipsis mx-auto">
-                                    {{ $row->student->name ?? 'N/A' }}
+                                    <a style="text-decoration: underline !important;" href="{{ route('students.show',['student'=>$row->student->id]) }}" >{{ $row->student->name ?? 'N/A' }}</a>
                                 </p>
                             </td>
                             <td class="text-center">

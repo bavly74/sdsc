@@ -129,7 +129,35 @@
                 </li>
                 @endcheckfor
 
-                
+                @checkfor(['root','courses_view'])
+                <li>
+                    <a href="javascript:void(0)">
+                        <div class="item-content">
+                            <div class="item-media">
+                                <i class="fa fa-gear" aria-hidden="true"></i>
+                            </div>
+                            <div class="item-inner" style="padding-left: 9px;">
+                                <span class="title">الدورات<i class="icon-arrow"></i></span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <ul class="sub-menu">
+                        @checkfor(['root','courses_view'])
+                        <li>
+                            <a href="{{route('courses.index')}}">
+                                عرض الدورات
+                            </a>
+                        </li>
+                        @endcheckfor
+
+                        
+
+                    </ul>
+
+            
+                </li>
+                @endcheckfor
 
                 @checkfor(['root' , 'slider_view'])
                 <li>
