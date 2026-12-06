@@ -19,7 +19,7 @@ class AvailabilityBatchRequest extends Model
     {
         return $this->belongsTo(
             AvailabilityBatch::class,
-            'availablility_batch_id'
+            'availability_batch_id'
         );
     }
 
@@ -28,7 +28,7 @@ class AvailabilityBatchRequest extends Model
     {
         return $this->belongsTo(
             Availability::class,
-            'availablility_id'
+            'availability_id'
         );
     }
 
@@ -37,7 +37,7 @@ class AvailabilityBatchRequest extends Model
     {
         return $this->belongsTo(
             Availability::class,
-            'prev_availablility_id'
+            'prev_availability_id'
         );
     }
 }

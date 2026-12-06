@@ -124,16 +124,15 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
                 });
 
             });
+
             Route::prefix('availability-batches')->group(function () {
                 Route::group(['has' => ['root', 'availability_batch_view']], function () {
                     Route::get('/','AvailabilityBatchController@index')->name('availabilityBatches.index') ;
-
                 });
 
                 Route::group(['has' => ['root', 'availability_batch_add']], function () {
                     Route::get('/create','AvailabilityBatchController@create')->name('availabilityBatches.create') ;
                     Route::post('/store','AvailabilityBatchController@store')->name('availabilityBatches.store') ;
-
                 });
 
                 Route::group(['has' => ['root', 'availability_batch_edit']], function () {
@@ -143,10 +142,24 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
 
                 Route::group(['has' => ['root', 'availability_batch_delete']], function () {
                     Route::delete('/delete/{batch}','AvailabilityBatchController@delete')->name('availabilityBatches.delete') ;
-
                 });
 
             });
+
+            Route::prefix('availability-batch-requests')->group(function () {
+                Route::group(['has' => ['root', 'availability_batch_request_view']], function () {
+                    Route::get('/{batch}','AvailabilityBatchRequestsController@index')->name('availabilityBatchRequests.index') ;
+                });
+                Route::group(['has' => ['root', 'availability_batch_request_toggle']], function () {
+                    Route::post(
+                        '/availability-requests/{id}/update-status',
+                        'AvailabilityBatchRequestsController@updateStatus'
+                    )->name('availabilityBatchRequests.updateStatus');
+                });
+
+                
+            });
+
 
         });
 

@@ -74,12 +74,14 @@
                             </td>
                             <td class="text-center">
                                 <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+                                    @checkfor(['root','availability_batch_edit'])
+                                        <a href="{{ route('availabilityBatches.edit', ['batch' => $row->id]) }}"
+                                        class="btn btn-warning">
+                                            Edit
+                                        </a>
+                                    @endcheckfor
 
-                                    <a href="{{ route('availabilityBatches.edit', ['batch' => $row->id]) }}"
-                                    class="btn btn-warning">
-                                        Edit
-                                    </a>
-
+                                    @checkfor(['root','availability_batch_delete'])
                                     <form action="{{ route('availabilityBatches.delete', ['batch' => $row->id]) }}"
                                         method="POST"
                                         onsubmit="return confirm('Are You Sure ?')">
@@ -91,6 +93,14 @@
                                             Delete
                                         </button>
                                     </form>
+                                    @endcheckfor
+
+                                    @checkfor(['root','availability_batch_request_view'])
+                                    <a href="{{ route('availabilityBatchRequests.index', ['batch' => $row->id]) }}"
+                                        class="btn btn-info">
+                                        View
+                                    </a>
+                                    @endcheckfor
 
                                 </div>
                             </td>

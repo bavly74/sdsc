@@ -22,12 +22,14 @@ class CreateAvailabilityBatchRequestsTable extends Migration
             $table->string('time') ;
             $table->boolean('had_availability_before') ;
             
-            $table->foreignId('prev_availability_id')->constrained('availabilities')->nullable() ; // if had_availability_before == 1
+            $table->foreignId('prev_availability_id')->nullable()->constrained('availabilities') ; // if had_availability_before == 1
             $table->string('prev_day')->nullable() ; // if had_availability_before == 1
             $table->string('organization')->nullable() ; // if had_availability_before == 1
             $table->boolean('was_useful')->nullable() ;    // if had_availability_before == 1
             $table->longText('comments')->nullable() ;
  
+            $table->string('request_status')->nullable() ;
+
             $table->timestamps();
         });
     }
