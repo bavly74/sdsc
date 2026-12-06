@@ -93,6 +93,42 @@
                 </li>
                 @endcheckfor
 
+                @checkfor(['root','availability_service'])
+                <li>
+                    <a href="javascript:void(0)">
+                        <div class="item-content">
+                            <div class="item-media">
+                                <i class="fa fa-gear" aria-hidden="true"></i>
+                            </div>
+                            <div class="item-inner" style="padding-left: 9px;">
+                                <span class="title">خدمات الاتاحة<i class="icon-arrow"></i></span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <ul class="sub-menu">
+                        @checkfor(['root','availability_view'])
+                        <li>
+                            <a href="{{route('availabilities.index')}}">
+                                عرض خدمات الاتاحة
+                            </a>
+                        </li>
+                        @endcheckfor
+
+                        @checkfor(['root','availability_batch_view'])
+                        <li>
+                            <a href="{{route('availabilityBatches.index')}}">
+                                عرض دورات خدمات الاتاحة
+                            </a>
+                        </li>
+                        @endcheckfor
+
+                    </ul>
+
+            
+                </li>
+                @endcheckfor
+
                 
 
                 @checkfor(['root' , 'slider_view'])

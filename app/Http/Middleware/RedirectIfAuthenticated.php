@@ -20,12 +20,13 @@ class RedirectIfAuthenticated
     {
         if (Auth::guard($guard)->check()) {
 
-            if ($guard == 'student') {
-                
+            if ($guard === 'student') {
                 return redirect()->route('student.dashboard');
             }
 
-            return redirect(RouteServiceProvider::HOME);
+            if ($guard === 'web') {
+                return redirect(RouteServiceProvider::HOME);
+            }
         }
 
         return $next($request);

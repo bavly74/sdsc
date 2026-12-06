@@ -110,6 +110,46 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
     
         });
 
+        Route::prefix('availability-service')->group(function(){
+            Route::prefix('availabilities')->group(function () {
+                Route::group(['has' => ['root', 'availability_view']], function () {
+                    Route::get('/','AvailabilityController@index')->name('availabilities.index') ;
+                });
+                Route::group(['has' => ['root', 'availability_add']], function () {
+                    Route::get('/create','AvailabilityController@create')->name('availabilities.create') ;
+                    Route::post('/store','AvailabilityController@store')->name('availabilities.store') ;
+                });
+                Route::group(['has'=>['root','availability_delete']],function(){
+                    Route::delete('/delete/{availability}','AvailabilityController@delete')->name('availabilities.delete');
+                });
+
+            });
+            Route::prefix('availability-batches')->group(function () {
+                Route::group(['has' => ['root', 'availability_batch_view']], function () {
+                    Route::get('/','AvailabilityBatchController@index')->name('availabilityBatches.index') ;
+
+                });
+
+                Route::group(['has' => ['root', 'availability_batch_add']], function () {
+                    Route::get('/create','AvailabilityBatchController@create')->name('availabilityBatches.create') ;
+                    Route::post('/store','AvailabilityBatchController@store')->name('availabilityBatches.store') ;
+
+                });
+
+                Route::group(['has' => ['root', 'availability_batch_edit']], function () {
+                    Route::get('/edit/{batch}','AvailabilityBatchController@edit')->name('availabilityBatches.edit') ;
+                    Route::patch('/update/{batch}','AvailabilityBatchController@update')->name('availabilityBatches.update') ;
+                });
+
+                Route::group(['has' => ['root', 'availability_batch_delete']], function () {
+                    Route::delete('/delete/{batch}','AvailabilityBatchController@delete')->name('availabilityBatches.delete') ;
+
+                });
+
+            });
+
+        });
+
     Route::prefix('slider')->group(function () {
         // slider CRUD
         Route::group(['has' => ['root', 'slider_add']], function () {

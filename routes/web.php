@@ -75,6 +75,14 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             Route::get('/search', 'StdController@search')->name('search');
         });
     });
+
+    Route::prefix('student-services')->middleware('auth:student')->name('student-services.')->group(function () {
+        Route::prefix('availability')->name('availability-service.')->group(function () {
+            Route::get('/','AvailabilityController@index')->name('index') ;
+            Route::post('/store','AvailabilityController@store')->name('store') ;
+        });
+    });
+
 });
 
 
