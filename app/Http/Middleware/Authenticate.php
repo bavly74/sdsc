@@ -16,10 +16,9 @@ class Authenticate extends Middleware
     {
         if (! $request->expectsJson()) {
 
-            if ($request->is('student-services/*')) {
+            if ($request->is('*/student-services/*')) {
                 return route('student.login');
             }
-
             return route('login');
         }
     }

@@ -168,6 +168,10 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
                     Route::get('/create','CourseController@create')->name('courses.create') ;
                     Route::post('/store','CourseController@store')->name('courses.store') ;
                 });
+                Route::group(['has' => ['root', 'courses_edit']], function () {
+                    Route::get('/edit/{course}', 'CourseController@edit')->name('courses.edit');
+                    Route::patch('/update/{course}', 'CourseController@update')->name('courses.update');
+                });
                 Route::group(['has'=>['root','courses_delete']],function(){
                     Route::delete('/delete/{course}','CourseController@delete')->name('courses.delete');
                 });
@@ -176,6 +180,27 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
                     Route::get('/{course}/requests','CourseController@showRequests')->name('courses.showRequests');
                 });
             });
+
+            Route::prefix('devices')->group(function () {
+                Route::group(['has' => ['root', 'devices_view']], function () {
+                    Route::get('/','DeviceController@index')->name('devices.index') ;
+                });
+                Route::group(['has' => ['root', 'devices_add']], function () {
+                    Route::get('/create','DeviceController@create')->name('devices.create') ;
+                    Route::post('/store','DeviceController@store')->name('devices.store') ;
+                });
+                Route::group(['has' => ['root', 'devices_edit']], function () {
+                    Route::get('/edit/{device}', 'DeviceController@edit')->name('devices.edit');
+                    Route::patch('/update/{device}', 'DeviceController@update')->name('devices.update');
+                });
+                Route::group(['has' => ['root', 'devices_delete']], function () {
+                    Route::delete('/delete/{device}', 'DeviceController@delete')->name('devices.delete');
+                });
+                Route::group(['has' => ['root', 'devices_view_requests', 'devices_view']], function () {
+                    Route::get('/{device}/requests', 'DeviceController@showRequests')->name('devices.showRequests');
+                });
+            });
+
             
 
         });

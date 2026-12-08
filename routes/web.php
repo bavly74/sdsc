@@ -85,6 +85,11 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             Route::get('/','CourseController@index')->name('index') ;
             Route::post('/store','CourseController@store')->name('store') ;
         });
+        Route::prefix('devices')->name('devices.')->group(function () {
+            Route::get('/','DeviceController@index')->name('index') ;
+            Route::post('/store','DeviceController@store')->name('store') ;
+        });
+
 
     });
 

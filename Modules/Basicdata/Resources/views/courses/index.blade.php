@@ -73,9 +73,26 @@
                                 {{ $row->created_at }}
                             </td>
                             <td class="text-center">
-                                @checkfor(['root','courses_view_requests'])
-                                <a href="{{ route('courses.showRequests', $row->id) }}" class="btn btn-info btn-sm">View Requests</a>
-                                @endcheckfor
+                                <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+                                    @checkfor(['root','courses_edit'])
+                                    <a href="{{ route('courses.edit', $row->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                    @endcheckfor
+
+                                    @checkfor(['root','courses_delete'])
+                                    <form action="{{ route('courses.delete', $row->id) }}"
+                                          method="POST"
+                                          onsubmit="return confirm('Are You Sure ?')"
+                                          style="margin: 0;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
+                                    @endcheckfor
+
+                                    @checkfor(['root','courses_view_requests'])
+                                    <a href="{{ route('courses.showRequests', $row->id) }}" class="btn btn-info btn-sm">View Requests</a>
+                                    @endcheckfor
+                                </div>
                             </td>
                         </tr>
                         @endforeach
